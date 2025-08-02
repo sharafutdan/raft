@@ -10,9 +10,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/yourusername/raft/internal/network"
-	"github.com/yourusername/raft/internal/raft"
-	"github.com/yourusername/raft/internal/storage"
+	"github.com/sharafutdan/raft/internal/network"
+	"github.com/sharafutdan/raft/internal/raft"
+	"github.com/sharafutdan/raft/internal/storage"
 )
 
 func main() {

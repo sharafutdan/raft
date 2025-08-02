@@ -4,9 +4,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yourusername/raft/internal/network"
-	"github.com/yourusername/raft/internal/raft"
-	"github.com/yourusername/raft/internal/storage"
+	"github.com/sharafutdan/raft/internal/network"
+	"github.com/sharafutdan/raft/internal/raft"
+	"github.com/sharafutdan/raft/internal/storage"
 )
 
 func TestSimpleLeaderElection(t *testing.T) {
@@ -17,7 +17,7 @@ func TestSimpleLeaderElection(t *testing.T) {
 	nodes := make([]*raft.RaftNode, 3)
 	for i := 0; i < 3; i++ {
 		nodeID := raft.NodeID(i + 1)
-		
+
 		var peers []raft.NodeID
 		for j := 1; j <= 3; j++ {
 			if j != int(nodeID) {
@@ -81,7 +81,7 @@ func TestCommandSubmission(t *testing.T) {
 	nodes := make([]*raft.RaftNode, 3)
 	for i := 0; i < 3; i++ {
 		nodeID := raft.NodeID(i + 1)
-		
+
 		var peers []raft.NodeID
 		for j := 1; j <= 3; j++ {
 			if j != int(nodeID) {
@@ -159,4 +159,4 @@ func TestCommandSubmission(t *testing.T) {
 	for _, node := range nodes {
 		node.Stop()
 	}
-} 
+}

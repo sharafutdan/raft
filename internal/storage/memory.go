@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"sync"
 
-	"github.com/yourusername/raft/internal/raft"
+	"github.com/sharafutdan/raft/internal/raft"
 )
 
 // MemoryStorage implements the Storage interface using in-memory storage

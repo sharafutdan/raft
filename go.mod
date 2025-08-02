@@ -1,3 +1,3 @@
-module github.com/yourusername/raft
+module github.com/sharafutdan/raft
 
 go 1.21

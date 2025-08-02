@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/yourusername/raft/internal/raft"
+	"github.com/sharafutdan/raft/internal/raft"
 )
 
 // LocalNetwork implements a local network for testing
