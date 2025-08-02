@@ -18,9 +18,9 @@ import (
 func main() {
 	// Parse command line flags
 	var (
-		nodeID     = flag.Uint64("id", 1, "Node ID")
-		peersStr   = flag.String("peers", "", "Comma-separated list of peer IDs")
-		electionTimeout = flag.Duration("election-timeout", 300*time.Millisecond, "Election timeout")
+		nodeID            = flag.Uint64("id", 1, "Node ID")
+		peersStr          = flag.String("peers", "", "Comma-separated list of peer IDs")
+		electionTimeout   = flag.Duration("election-timeout", 300*time.Millisecond, "Election timeout")
 		heartbeatInterval = flag.Duration("heartbeat-interval", 100*time.Millisecond, "Heartbeat interval")
 	)
 	flag.Parse()
@@ -97,7 +97,7 @@ func monitorNodeState(node *raft.RaftNode) {
 		select {
 		case <-ticker.C:
 			state, term, leaderID := node.GetState()
-			
+
 			// Log state changes
 			if state != lastState || term != lastTerm || leaderID != lastLeaderID {
 				log.Printf("State: %s, Term: %d, Leader: %d", state, term, leaderID)
@@ -112,4 +112,4 @@ func monitorNodeState(node *raft.RaftNode) {
 // Example usage:
 // go run cmd/server/main.go --id=1 --peers=2,3 --port=8081
 // go run cmd/server/main.go --id=2 --peers=1,3 --port=8082
-// go run cmd/server/main.go --id=3 --peers=1,2 --port=8083 
+// go run cmd/server/main.go --id=3 --peers=1,2 --port=8083

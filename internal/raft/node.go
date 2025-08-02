@@ -109,7 +109,14 @@ func (n *RaftNode) Stop() {
 		n.electionTimer.Stop()
 	}
 
-	close(n.stopCh)
+	select {
+	case <-n.stopCh:
+		// Already stopped
+		return
+	default:
+		close(n.stopCh)
+	}
+	
 	n.cancel()
 	<-n.doneCh
 }
@@ -164,6 +171,7 @@ func (n *RaftNode) becomeFollower(term Term, leaderID NodeID) {
 	n.state = Follower
 	n.leaderID = leaderID
 	n.votesReceived = 0
+	n.votesNeeded = 0
 }
 
 // becomeCandidate transitions the node to candidate state
@@ -173,6 +181,7 @@ func (n *RaftNode) becomeCandidate() {
 	n.leaderID = 0
 	n.votedFor = n.config.ID
 	n.votesReceived = 1 // Vote for self
+	n.votesNeeded = (len(n.config.Peers) + 1) / 2 // Majority
 	n.saveTerm()
 	n.saveVotedFor()
 
@@ -184,6 +193,8 @@ func (n *RaftNode) becomeCandidate() {
 func (n *RaftNode) becomeLeader() {
 	n.state = Leader
 	n.leaderID = n.config.ID
+	n.votesReceived = 0
+	n.votesNeeded = 0
 
 	// Initialize leader state
 	for _, peerID := range n.config.Peers {
@@ -422,7 +433,8 @@ func (n *RaftNode) updateCommitIndex() {
 					count++
 				}
 			}
-			if count >= n.votesNeeded {
+			majority := (len(n.config.Peers) + 1) / 2
+			if count >= majority {
 				n.commitIndex = i
 				break
 			}
